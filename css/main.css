@@ -1,0 +1,385 @@
+@charset "utf-8";
+
+:root{
+    --point-color: #D20000;
+}
+html, body {overflow-x: hidden;}
+body {font-size: 1.6rem; color: #222; line-height: 1.5; font-family: 'Paperozi', sans-serif;}
+.inner {max-width: 1400px; margin: 0 auto; padding: 0 20px;}
+
+/* ------------------------공통 */
+span {color: var(--point-color);}
+#wrap {height: 100vh;overflow-y: auto;}
+
+/* 스크롤바 */
+.simplebar-content-wrapper {
+  -webkit-overflow-scrolling: touch; /* iOS 자연스러운 터치 */
+}
+
+.simplebar-track.simplebar-vertical {
+  background: #ffe41a;
+  width: 10px;
+  border-radius: 10px;
+}
+
+/* 스크롤바 바디 (기본 상태) */
+.simplebar-scrollbar::before {
+  content: '';
+  background: linear-gradient(to bottom, #fc012e, #ff5e6c, #ffc3a0);
+  border-radius: 10px;
+  opacity: 1 !important;   /* ← 💥 불투명도 강제 고정 */
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+/* 마우스 hover 시 - 더 밝게 */
+.simplebar-scrollbar:hover::before {
+  background: linear-gradient(to bottom, #ffa362, #ffd8a0);
+  opacity: 1 !important;
+}
+
+/* 드래그 중 강조 */
+.simplebar-scrollbar.simplebar-visible::before {
+  background: linear-gradient(to bottom, #fd4170, #ffb199);
+  opacity: 1 !important;
+}
+
+@media (max-width: 750px) {
+  .simplebar-track {display: none !important;}
+}
+
+
+
+/* ----------------헤더 */
+#header {position: fixed; z-index: 2; width: 100%; padding-top: 30px;}
+#header .inner {max-width: 1550px; display: flex; justify-content: space-between;}
+
+
+/* 헤더로고 */
+#header .inner .logo h1 a {display: block; width: 80px;}
+
+#header .inner .logo h1 a img {width: 100%;}
+
+/* nav를 2차 메뉴의 위치 기준점으로 만듭니다. */
+#header .inner nav {
+    position: relative;
+    display: flex;
+    justify-content: center; /* gnb를 nav 중앙에 배치 */
+}
+
+
+/* 1차 메뉴 스타일 */
+#header .inner .gnb {
+    display: flex;
+    gap: 50px;
+    color: #fff;
+    font-weight: 600;
+    background-color: #222;
+    padding: 15px 200px;
+    border-radius: 50px;
+    box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.2);
+    position: relative;
+    align-items: center; 
+    transition: border-radius 0.5s ease;
+}
+
+/* 마우스 호버시 테두리 변경 */
+#header .inner .gnb.is-hovered {border-radius: 50px 50px 0 0 !important;}
+
+
+#header .inner .gnb a:hover {
+    color: var(--point-color);
+    transition: 0.5s;
+}
+
+.sub_gnb {
+    display: none; /* 기본적으로 jQuery의 slideDown을 위해 숨깁니다. */
+    position: absolute;
+    top: 100%; /* nav 태그의 바로 아래에 위치 */
+    left: 0;
+    width: 100%; /* nav의 너비를 모두 차지 */
+    background: #222;
+    padding: 30px 200px 50px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    box-sizing: border-box;
+    border-radius: 0 0 50px 50px;
+    color: #fff;
+    height: 130px;
+}
+
+/* 2차 메뉴 내부의 개별 칼럼 */
+.submenu-col {
+    /* 2차 메뉴 항목들을 세로로 */
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2차메뉴 위치 지정 */
+
+nav .sub_gnb li:nth-child(2) {position: relative;}
+nav .sub_gnb li:nth-child(3) {position: relative;}
+nav .sub_gnb li:nth-child(4) {position: relative;}
+nav .sub_gnb li:nth-child(5) {position: relative; }
+
+nav .sub_gnb li:nth-child(2) .book {position: absolute; top:-35px; left: 90px;}
+nav .sub_gnb li:nth-child(3) .archive {position: absolute; top:-35px; left: 165px;}
+nav .sub_gnb li:nth-child(4) .news {position: absolute; top: -35px; left: 270px;}
+nav .sub_gnb li:nth-child(5) .contact {position: absolute; top: -35px; left: 290px;  width: 150px;}
+
+nav .sub_gnb li ul {text-align: center; font-size: 1.4rem;}
+/* 2차메뉴 각각 간격 */
+nav .sub_gnb li ul li {margin: 7px 0;}
+
+nav .sub_gnb li ul li a {
+    position: relative; /* ::after 가상 요소의 위치 기준점을 설정합니다. */
+    text-decoration: none; /* 기본 밑줄을 제거합니다. */
+    color: #fff;
+    padding-bottom: 5px; /* 밑줄을 위한 여백을 추가합니다. */
+}
+
+/* ::after 가상 요소를 사용하여 밑줄 효과 구현 */
+nav .sub_gnb li ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%; /* 가상 요소를 가운데에 위치시킵니다. */
+    width: 0; /* 초기 너비를 0으로 설정하여 숨깁니다. */
+    height: 2px;
+    background-color: var(--point-color);
+    transition: width 0.3s ease-in-out, left 0.3s ease-in-out; /* 너비와 위치 변화에 애니메이션 효과를 줍니다. */
+}
+
+/* 마우스를 올렸을 때 밑줄 효과 */
+nav .sub_gnb li ul li a:hover::after {
+    width: 100%; /* 너비를 100%로 늘려 밑줄을 만듭니다. */
+    left: 0; /* 왼쪽으로 이동시켜 가운데부터 퍼지는 효과를 줍니다. */
+}
+
+
+/* 헤더유틸리티 */
+#header .inner .utility {display: flex;}
+#header .inner .utility  .search button {background: #222;  padding: 10px; border-radius: 50%; margin-right: 15px; cursor: pointer; box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.2);}
+#header .inner .utility  .search button img {width: 100%;}
+#header .inner .utility  .shop a {display: block; background: #222; color: #fff; padding: 15px 20px; border-radius: 50px; box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.2);}
+#header .inner .utility  .shop img {background: #222; margin-right: 10px;}
+
+
+/* -----------------메인 비주얼 */
+#mv { height: 100vh; background: url(../images/bn.png) no-repeat center / cover; border-bottom-right-radius: 50%; box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);}
+
+#mv .inner { height: 100%; display: flex; align-items: center; justify-content: flex-start;}
+
+#mv .inner .mv_txt { color: #fff; font-weight: 700; font-size: 4rem; transform: translateY(20vh);}
+
+#mv .inner .mv_txt p {text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); letter-spacing: 0.8rem;}
+
+
+/* -----------------인포1 */
+
+#info1 {padding-top: 150px;  position: relative; overflow: hidden;}
+#info1  .inner .info1_title {text-align: right; padding-bottom: 50px;}
+#info1  .inner .info1_title h2 {font-size: 2rem; font-weight: 600;}
+#info1  .inner .info1_title h3 {font-size: 3rem; font-weight: 800; margin-bottom: 20px;}
+
+/* 인포데코 */
+
+.info_deco1 {position: absolute; left: -10px; top: 0;}
+.info_deco1 img {transform: scale(2.3) rotate(-25deg); z-index: -1;}
+
+.info_deco2 {position: absolute; right: 0; bottom: 5vh;}
+.info_deco2 img {transform: scale(1.5) rotate(-25deg); z-index: -1;}
+
+
+/* 인포1 슬라이드 */
+#info1 .swiper {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+#info1 ul li .info1_img {box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);}
+
+#info1 ul li .info1_txt {text-align: center; padding:8px 25px; font-weight: 600; font-size: 2rem;  color: #fff; background: #222; border-radius: 25px; margin-top: 25px;}
+
+#info1 ul li a {
+    position: relative;
+    display: block;
+}
+
+#info1 ul li a img {
+width: 100%;
+}
+
+/* ------------------------슬라이드 효과설정 */
+
+#info1 ul li.swiper-slide {
+    min-height: 500px;
+    overflow: visible;}
+
+/* 슬라이더 내부 요소들을 3D 효과를 위해 설정 */
+.swiper-slide .card {
+    position: relative; 
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+/* 배경 이미지 컨테이너 설정 */
+.swiper-slide .card .info1_img {
+    transition: transform 0.5s ease;
+}
+
+/* 오브젝트 이미지 컨테이너 설정 */
+.swiper-slide .card > div:last-child {
+    position: absolute;
+    bottom: 0; /* 오브젝트를 아래쪽 */
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0; 
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    transform-origin: bottom;
+}
+
+/* 호버 시 효과 */
+.swiper-slide:hover .card .info1_img {
+    transform: rotateX(20deg) translateZ(-100px);
+}
+
+.swiper-slide:hover .card > div:last-child {
+    opacity: 1; 
+    transform: translateX(-50%) translateZ(100px) scale(2.5);
+}
+
+/* -----------------인포2 */
+
+
+
+/* 인포2 백그라운드 이미지 */
+#info2 .info2_1 {display: flex; gap: 20px; justify-content: space-between; position: relative; z-index: 1; background: url(../images/info2_bg1.png) no-repeat center/cover; padding-top: 150px;}
+#info2 .info2_2 {display: flex; gap: 20px; justify-content: space-between; position: relative; z-index: 1; background: url(../images/info2_bg2.png) no-repeat center/cover; padding-top: 150px;}
+
+#info2 .info2_1,
+#info2 .info2_2 {
+    min-height: 800px; /* 원하는 최소 높이를 설정 */
+    padding: 0; /* 모든 패딩을 제거하여 여백이 생기지 않도록 합니다. */
+}
+
+/* 인포2 그리드 */
+#info2 .inner {display: grid; align-items: center; grid-template-columns: 60% 40%; gap: 50px;}
+
+/* 인포2 비디오 */
+#info2 .inner .info2_left {padding-left: 35px;} 
+#info2 .inner .info2_left video {width: 100%; border-radius: 10px;
+    box-shadow: -35px 20px 0 #c91010e5,
+                -35px 20px 10px 0 rgba(0, 0, 0, 0.5);}
+
+/* 인포2 텍스트 */
+#info2 .info2_li .info2_right p:first-child {font-size: 2rem; font-weight: 600;}
+#info2 .info2_li .info2_right h2 {font-size: 3rem; font-weight: 800; margin-bottom: 20px;}
+#info2 .info2_li .info2_right p.txt1 {font-weight: 500; margin-bottom: 10px;}
+#info2 .info2_li .info2_right p.txt2 {font-weight: 500; margin-bottom: 10px;}
+#info2 .info2_li .info2_right p.txt3 {font-weight: 500; margin-bottom: 15px;}
+
+
+/* 인포2 버튼 */
+.btn_more {margin-top: 45px;}
+.btn_more a {background: #000; color: #fff; padding: 10px 25px; border-radius: 25px; transition: all 0.5s;}
+.btn_more a:hover {background: #D20000;}
+
+
+/* 슬라이드 페이지네이션 설정 */
+
+.info2_li .swiper {position: relative;}
+.info2_li .swiper-pagination {bottom: 50px !important; left:50%;  transform: translateX(-50%);  position: absolute; }
+.info2_li .swiper-pagination-bullet {background-color: #fc012e; opacity: 0.4; transition: 0.5s; margin: 0 6px;}
+
+.info2_li .swiper-pagination-bullet-active {opacity: 1;transform: scale(1.4);}
+
+
+#info2 .swiper-wrapper {display: flex;}
+
+.swiper-button-prev, .swiper-button-next {
+  position: absolute;
+  top: 745px;
+  width: 40px;
+  height: 40px;
+  transform: translateX(-50%);
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+  z-index: 10; }
+.swiper-button-prev::after, .swiper-button-next::after {display: none;} /* 기존삭제 */
+.swiper-button-prev img, .swiper-button-next img {width: 40px; height: 40px;} /* 이미지 크기 조정 */
+
+.swiper-button-prev:hover, .swiper-button-next:hover { opacity: 0.5; transition: opacity 0.5s ease; animation-play-state: paused !important;}
+
+.swiper-button-prev {left: calc(50% - 100px);}
+
+.swiper-button-next {left: calc(50% + 100px);}
+
+@media (max-width: 750px) {
+  .swiper-button-prev, .swiper-button-next {display: none;}
+}
+
+/* 자바스크립트 클래스 */
+.bounce-left {
+  animation: bounceLeft 1.2s ease-in-out forwards;
+}
+.bounce-right {
+  animation: bounceRight 1.2s ease-in-out forwards;
+}
+
+/* 네비게이션 애니메이션 선언 */
+@keyframes bounceLeft {
+  0%   { transform: translateX(-50%); }
+  20%  { transform: translateX(calc(-50% + 10px)); }
+  40%  { transform: translateX(-50%); }
+  60%  { transform: translateX(calc(-50% + 6px)); }
+  80%  { transform: translateX(-50%); }
+  90%  { transform: translateX(-50% + 1px); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes bounceRight {
+  0%   { transform: translateX(-50%); }
+  20%  { transform: translateX(calc(-50% - 10px)); }
+  40%  { transform: translateX(-50%); }
+  60%  { transform: translateX(calc(-50% - 6px)); }
+  80%  { transform: translateX(-50%); }
+  90%  { transform: translateX(-50% - 1px); }
+  100% { transform: translateX(-50%); }
+}
+/* -----------------뉴스 */
+#news {background: url(../images/news_bg2.png) no-repeat center / cover; padding: 150px 0;}
+
+/* 뉴스텍스트 */
+#news .inner .news_title {padding-bottom: 50px; color: #fff;}
+#news .inner .news_title h2 {font-size: 2rem; font-weight: 600;}
+#news .inner .news_title h3 {font-size: 3rem; font-weight: 800; margin-bottom: 20px;}
+
+
+#news .inner ul { display: flex; justify-content: space-between; gap: 50px;}
+#news .inner ul li {position: relative; overflow: hidden; box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4); border-radius: 10px;}
+
+#news .inner ul .news_text {background: rgba(0, 0, 0, 0.5); position: absolute; left: 0; bottom: 0; width: 100%; padding: 25px; color: #fff; text-align: center; transform: translateY(100%); transition: transform 0.5s ease-in-out;}
+#news .inner ul .news_text h2 {margin-bottom: 20px;}
+
+#news .inner ul li:hover .news_text {transform: translateY(0);} /* 마우스 호버시 박스 상승 */
+
+
+/* -----------------푸터데코 */
+#footerdeco {background: url(../images/footer_on_bg.png) no-repeat center / cover; height: 10vh;}
+
+/* -----------------푸터 */
+
+#footer {background: #222; color: #fff; padding: 50px 0 50px 0; }
+
+#footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between;align-items: center; border-top: 1px solid #fff; padding-top: 20px;}
+
+#footer .inner address {opacity: 0.5;}
+
+#footer .inner .sns {display: flex; gap: 10px; text-align: right; align-self: flex-start;}
+#footer .inner .sns .twt {width: 50px;}
+#footer .inner .sns .twt img {width: 100%}
+#footer .inner .sns .facebook {width: 50px;}
+#footer .inner .sns .facebook img {width: 100%}
+
+
+#footer .inner .copy { flex-basis: 100%; margin-top: 20px; opacity: 0.5;}
